@@ -2,13 +2,16 @@
  * Rita App - page script.
  *
  * Top menu: loads the labels from a text file (one label per line) and shows them in the menu.
- * The file is read over HTTP, so the page must be opened through the server
- * (e.g. http://localhost:8080/rita-app/), not directly from the file system.
+ * The file is read over HTTP, so the page must be opened through a web server
+ * (http://...), not directly from the file system (file://), where browsers block reading files.
  */
 (function () {
   'use strict';
 
-  const LABELS_URL = 'sources/labels/pt.txt';
+  // Resolved relative to this script (like url() in the CSS), not to the page,
+  // so it keeps working wherever index.html is placed.
+  const SCRIPT_URL = (document.currentScript && document.currentScript.src) || document.baseURI;
+  const LABELS_URL = new URL('sources/labels/pt.txt', SCRIPT_URL).href;
 
   /** Downloads the labels file and returns its non-empty lines. */
   async function loadLabels() {
@@ -40,6 +43,6 @@
     .then(showLabels)
     .catch((error) => {
       console.error('Could not load the menu labels from "' + LABELS_URL + '". ' +
-        'Open the page through the server (http://localhost:8080/rita-app/), not as a local file.', error);
+        'Open the page through a web server (http://...), not as a local file (file://).', error);
     });
 })();
