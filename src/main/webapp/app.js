@@ -1,7 +1,7 @@
 /*
  * Rita App - page script.
  *
- * Top menu: loads the labels from WEB-INF/sources/labels/pt.js (one label per line) and shows them in the menu.
+ * Top menu: loads the labels from sources/labels/pt.js (one label per line) and shows them in the menu.
  * The texts are .js files loaded with <script> tags, so the page works when index.html is opened
  * directly from disk (file://), where browsers block fetch() of local .txt files.
  */
@@ -13,12 +13,12 @@
   const SCRIPT_URL = (document.currentScript && document.currentScript.src) || document.baseURI;
 
   /**
-   * Loads WEB-INF/sources/<name>.js, which stores its text in window.RITA_TEXTS[name], and returns that text.
+   * Loads sources/<name>.js, which stores its text in window.RITA_TEXTS[name], and returns that text.
    */
   function loadText(name) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = new URL('WEB-INF/sources/' + name + '.js', SCRIPT_URL).href;
+      script.src = new URL('sources/' + name + '.js', SCRIPT_URL).href;
       script.onload = () => {
         script.remove();
         const text = window.RITA_TEXTS && window.RITA_TEXTS[name];

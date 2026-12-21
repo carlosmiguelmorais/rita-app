@@ -26,7 +26,7 @@ body {
   width: 100%;
   height: 100vh;  /* browser (viewport) height */
   height: 100dvh; /* same, but also follows mobile address bars; ignored by older browsers */
-  background-image: url("WEB-INF/sources/background.jpg");
+  background-image: url("sources/background.jpg");
   background-repeat: no-repeat;
   background-position: left 0 top 0;
   background-size: cover;
