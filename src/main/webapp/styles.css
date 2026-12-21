@@ -1,0 +1,60 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #2d3436;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Background image: pinned at the top-left corner (left 0, top 0), full width and full
+   browser height. When the window is resized it scales from that corner (keeping its
+   proportions) to fill the window; any excess is cut off on the right or at the bottom. */
+.page-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;  /* browser (viewport) height */
+  height: 100dvh; /* same, but also follows mobile address bars; ignored by older browsers */
+  background-image: url("sources/background.jpg");
+  background-repeat: no-repeat;
+  background-position: left 0 top 0;
+  background-size: cover;
+  z-index: -1;
+}
+
+/* Top menu: labels centred at the top of the page, in white, over the image.
+   On narrow windows the labels wrap onto a second line and stay centred. */
+.top-menu {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+}
+
+.top-menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2.5rem;
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+}
+
+.top-menu li {
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); /* keeps the white text readable on light parts of the photo */
+}
